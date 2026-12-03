@@ -84,6 +84,30 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dev_test_schedules : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_schedules : (
+        can(regex("^[A-Za-z0-9_-]+$", v.lab_name))
+      )
+    ])
+    error_message = "Lab Name can only include alphanumeric characters, underscores, hyphens."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_schedules : (
+        v.status == null || (contains(["Disabled", "Enabled"], v.status))
+      )
+    ])
+    error_message = "must be one of: Disabled, Enabled"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_schedules : (
         v.weekly_recurrence == null || (can(regex("^(0[0-9]|1[0-9]|2[0-3]|[0-9])[0-5][0-9]$", v.weekly_recurrence.time)))
       )
     ])
@@ -116,6 +140,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dev_test_schedules : (
+        v.notification_settings.status == null || (contains(["Disabled", "Enabled"], v.notification_settings.status))
+      )
+    ])
+    error_message = "must be one of: Disabled, Enabled"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_schedules : (
         v.notification_settings.time_in_minutes == null || (v.notification_settings.time_in_minutes >= 1)
       )
     ])
@@ -129,6 +161,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
