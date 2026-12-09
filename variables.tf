@@ -19,6 +19,11 @@ Optional:
         - time (required)
     - hourly_recurrence (block):
         - minute (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - weekly_recurrence (block):
         - time (required)
         - week_days (optional)
@@ -43,6 +48,12 @@ EOT
     }))
     hourly_recurrence = optional(object({
       minute = number
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     weekly_recurrence = optional(object({
       time      = string

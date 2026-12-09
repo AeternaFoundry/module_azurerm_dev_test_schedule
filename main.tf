@@ -30,6 +30,16 @@ resource "azurerm_dev_test_schedule" "dev_test_schedules" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "weekly_recurrence" {
     for_each = each.value.weekly_recurrence != null ? [each.value.weekly_recurrence] : []
     content {
