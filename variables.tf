@@ -71,6 +71,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dev_test_schedules : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_schedules : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -114,7 +122,7 @@ EOT
         v.status == null || (contains(["Disabled", "Enabled"], v.status))
       )
     ])
-    error_message = "must be one of: Disabled, Enabled"
+    error_message = "must be one of: \"Disabled\", \"Enabled\""
   }
   validation {
     condition = alltrue([
@@ -130,7 +138,7 @@ EOT
         v.weekly_recurrence == null || (v.weekly_recurrence.week_days == null || (alltrue([for x in v.weekly_recurrence.week_days : contains(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], x)])))
       )
     ])
-    error_message = "must be one of: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday"
+    error_message = "must be one of: \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\""
   }
   validation {
     condition = alltrue([
@@ -154,7 +162,7 @@ EOT
         v.notification_settings.status == null || (contains(["Disabled", "Enabled"], v.notification_settings.status))
       )
     ])
-    error_message = "must be one of: Disabled, Enabled"
+    error_message = "must be one of: \"Disabled\", \"Enabled\""
   }
   validation {
     condition = alltrue([
@@ -172,6 +180,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
